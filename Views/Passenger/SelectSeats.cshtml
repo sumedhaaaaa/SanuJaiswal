@@ -1,0 +1,85 @@
+﻿@{
+    ViewBag.Title = "Select Seats";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                        <h2 class="mb-0">Select Your Seats</h2>
+                        <a href="@Url.Action("Dashboard")" class="btn btn-outline-secondary">Back</a>
+                    </div>
+
+                    @using (Html.BeginForm("Book", "Passenger", FormMethod.Post))
+                    {
+                        <input type="hidden" name="flightId" value="@ViewBag.FlightId" />
+
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th class="text-muted">A</th>
+                                        <th class="text-muted">B</th>
+                                        <th class="text-muted">C</th>
+                                        <th class="text-muted">D</th>
+                                        <th class="text-muted">E</th>
+                                        <th class="text-muted">F</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (int row = 1; row <= 6; row++)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="selectedSeats" id="A@row" value="A@row" />
+                                                    <label class="form-check-label" for="A@row">A@row</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="selectedSeats" id="B@row" value="B@row" />
+                                                    <label class="form-check-label" for="B@row">B@row</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="selectedSeats" id="C@row" value="C@row" />
+                                                    <label class="form-check-label" for="C@row">C@row</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="selectedSeats" id="D@row" value="D@row" />
+                                                    <label class="form-check-label" for="D@row">D@row</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="selectedSeats" id="E@row" value="E@row" />
+                                                    <label class="form-check-label" for="E@row">E@row</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="selectedSeats" id="F@row" value="F@row" />
+                                                    <label class="form-check-label" for="F@row">F@row</label>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="d-grid d-md-flex justify-content-md-end gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary btn-lg">Continue to Payment</button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

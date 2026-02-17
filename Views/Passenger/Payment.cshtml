@@ -1,0 +1,84 @@
+﻿
+@{
+    ViewBag.Title = "Payment";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                        <h2 class="mb-0">Payment</h2>
+                        <a href="@Url.Action("Dashboard")" class="btn btn-outline-secondary">Back</a>
+                    </div>
+
+                    @if (Session["PreviewAmount"] != null)
+                    {
+                        <div class="alert alert-success">
+                            <div class="fw-semibold">Total Payable</div>
+                            <div class="fs-4">₹ @Session["PreviewAmount"]</div>
+                        </div>
+                    }
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded border">
+                                <div class="text-muted">Flight ID</div>
+                                <div class="fw-semibold">@ViewBag.FlightId</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded border">
+                                <div class="text-muted">No of Seats</div>
+                                <div class="fw-semibold">@ViewBag.Seats</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @using (Html.BeginForm("ConfirmPayment", "Passenger", FormMethod.Post))
+                    {
+                        <fieldset class="mb-3">
+                            <legend class="col-form-label pt-0">Select Payment Method</legend>
+                            <div class="d-flex gap-4 flex-wrap">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="payCredit" value="CreditCard" required />
+                                    <label class="form-check-label" for="payCredit">Credit Card</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="payDebit" value="DebitCard" />
+                                    <label class="form-check-label" for="payDebit">Debit Card</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="payUpi" value="UPI" />
+                                    <label class="form-check-label" for="payUpi">UPI</label>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                @Html.Label("paymentNumber", "Card/UPI Number", new { @class = "form-label" })
+                                <input type="text" id="paymentNumber" class="form-control" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                @Html.Label("paymentName", "Name on Card", new { @class = "form-label" })
+                                <input type="text" id="paymentName" class="form-control" required />
+                            </div>
+
+                            <div class="col-md-6">
+                                @Html.Label("paymentExpiry", "Expiry / UPI ID", new { @class = "form-label" })
+                                <input type="text" id="paymentExpiry" class="form-control" required />
+                            </div>
+                        </div>
+
+                        <div class="d-grid d-md-flex justify-content-md-end gap-2 mt-4">
+                            <button type="submit" class="btn btn-success btn-lg">Pay & Confirm Booking</button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
