@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="FlightDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Booking">
+    <Key>
+      <PropertyRef Name="BookingId" />
+    </Key>
+    <Property Name="BookingId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="Int32" Nullable="false" />
+    <Property Name="FlightId" Type="Int32" Nullable="false" />
+    <Property Name="NoOfSeats" Type="Int32" Nullable="false" />
+    <Property Name="TotalAmount" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="BookingDate" Type="DateTime" Precision="3" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Flight" Relationship="Self.FK__Bookings__Flight__47DBAE45" FromRole="Bookings" ToRole="Flights" />
+    <NavigationProperty Name="User" Relationship="Self.FK__Bookings__UserId__46E78A0C" FromRole="Bookings" ToRole="Users" />
+    <Property Name="TripType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="TravelClass" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="SpecialFare" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="DepartureDate" Type="DateTime" Precision="0" />
+    <Property Name="ReturnDate" Type="DateTime" Precision="0" />
+  </EntityType>
+  <EntityType Name="Flight">
+    <Key>
+      <PropertyRef Name="FlightId" />
+    </Key>
+    <Property Name="FlightId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FlightNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Source" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Destination" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DepartureTime" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ArrivalTime" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TotalSeats" Type="Int32" Nullable="false" />
+    <Property Name="AvailableSeats" Type="Int32" Nullable="false" />
+    <Property Name="Fare" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Bookings" Relationship="Self.FK__Bookings__Flight__47DBAE45" FromRole="Flights" ToRole="Bookings" />
+  </EntityType>
+  <EntityType Name="User">
+    <Key>
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Password" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Bookings" Relationship="Self.FK__Bookings__UserId__46E78A0C" FromRole="Users" ToRole="Bookings" />
+  </EntityType>
+  <Association Name="FK__Bookings__Flight__47DBAE45">
+    <End Role="Flights" Type="Self.Flight" Multiplicity="1" />
+    <End Role="Bookings" Type="Self.Booking" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Flights">
+        <PropertyRef Name="FlightId" />
+      </Principal>
+      <Dependent Role="Bookings">
+        <PropertyRef Name="FlightId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Bookings__UserId__46E78A0C">
+    <End Role="Users" Type="Self.User" Multiplicity="1" />
+    <End Role="Bookings" Type="Self.Booking" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserId" />
+      </Principal>
+      <Dependent Role="Bookings">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="FlightDBEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Bookings" EntityType="Self.Booking" />
+    <EntitySet Name="Flights" EntityType="Self.Flight" />
+    <EntitySet Name="Users" EntityType="Self.User" />
+    <AssociationSet Name="FK__Bookings__Flight__47DBAE45" Association="Self.FK__Bookings__Flight__47DBAE45">
+      <End Role="Flights" EntitySet="Flights" />
+      <End Role="Bookings" EntitySet="Bookings" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Bookings__UserId__46E78A0C" Association="Self.FK__Bookings__UserId__46E78A0C">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="Bookings" EntitySet="Bookings" />
+    </AssociationSet>
+    <FunctionImport Name="sp_AddFlight">
+      <Parameter Name="FlightNumber" Mode="In" Type="String" />
+      <Parameter Name="Source" Mode="In" Type="String" />
+      <Parameter Name="Destination" Mode="In" Type="String" />
+      <Parameter Name="DepartureTime" Mode="In" Type="DateTime" />
+      <Parameter Name="ArrivalTime" Mode="In" Type="DateTime" />
+      <Parameter Name="TotalSeats" Mode="In" Type="Int32" />
+      <Parameter Name="Fare" Mode="In" Type="Decimal" />
+    </FunctionImport>
+    <FunctionImport Name="sp_BookTicket">
+      <Parameter Name="UserId" Mode="In" Type="Int32" />
+      <Parameter Name="FlightId" Mode="In" Type="Int32" />
+      <Parameter Name="NoOfSeats" Mode="In" Type="Int32" />
+      <Parameter Name="TripType" Mode="In" Type="String" />
+      <Parameter Name="TravelClass" Mode="In" Type="String" />
+      <Parameter Name="SpecialFare" Mode="In" Type="String" />
+      <Parameter Name="DepartureDate" Mode="In" Type="DateTime" />
+      <Parameter Name="ReturnDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="sp_CancelTicket">
+      <Parameter Name="BookingId" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_DeleteFlight">
+      <Parameter Name="FlightId" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetAllFlights" ReturnType="Collection(FlightDBModel.sp_GetAllFlights_Result)" />
+    <FunctionImport Name="sp_GetBookingsByFlight" ReturnType="Collection(FlightDBModel.sp_GetBookingsByFlight_Result)">
+      <Parameter Name="FlightId" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_GetBookingsByUser" ReturnType="Collection(FlightDBModel.sp_GetBookingsByUser_Result)">
+      <Parameter Name="UserId" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_LoginUser" ReturnType="Collection(FlightDBModel.sp_LoginUser_Result)">
+      <Parameter Name="Email" Mode="In" Type="String" />
+      <Parameter Name="Password" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_RegisterPassenger">
+      <Parameter Name="Name" Mode="In" Type="String" />
+      <Parameter Name="Email" Mode="In" Type="String" />
+      <Parameter Name="Password" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_SearchFlights" ReturnType="Collection(FlightDBModel.sp_SearchFlights_Result)">
+      <Parameter Name="Source" Mode="In" Type="String" />
+      <Parameter Name="Destination" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_UpdateFlight">
+      <Parameter Name="FlightId" Mode="In" Type="Int32" />
+      <Parameter Name="FlightNumber" Mode="In" Type="String" />
+      <Parameter Name="Source" Mode="In" Type="String" />
+      <Parameter Name="Destination" Mode="In" Type="String" />
+      <Parameter Name="DepartureTime" Mode="In" Type="DateTime" />
+      <Parameter Name="ArrivalTime" Mode="In" Type="DateTime" />
+      <Parameter Name="TotalSeats" Mode="In" Type="Int32" />
+      <Parameter Name="Fare" Mode="In" Type="Decimal" />
+    </FunctionImport>
+  </EntityContainer>
+  <ComplexType Name="sp_GetAllFlights_Result">
+    <Property Type="Int32" Name="FlightId" Nullable="false" />
+    <Property Type="String" Name="FlightNumber" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="Source" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="Destination" Nullable="false" MaxLength="100" />
+    <Property Type="DateTime" Name="DepartureTime" Nullable="false" Precision="23" />
+    <Property Type="DateTime" Name="ArrivalTime" Nullable="false" Precision="23" />
+    <Property Type="Int32" Name="TotalSeats" Nullable="false" />
+    <Property Type="Int32" Name="AvailableSeats" Nullable="false" />
+    <Property Type="Decimal" Name="Fare" Nullable="false" Precision="10" Scale="2" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+  </ComplexType>
+  <ComplexType Name="sp_GetBookingsByFlight_Result">
+    <Property Type="Int32" Name="BookingId" Nullable="false" />
+    <Property Type="Int32" Name="UserId" Nullable="false" />
+    <Property Type="Int32" Name="FlightId" Nullable="false" />
+    <Property Type="Int32" Name="NoOfSeats" Nullable="false" />
+    <Property Type="Decimal" Name="TotalAmount" Nullable="false" Precision="10" Scale="2" />
+    <Property Type="DateTime" Name="BookingDate" Nullable="true" Precision="23" />
+    <Property Type="String" Name="Status" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="Name" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="Email" Nullable="false" MaxLength="150" />
+  </ComplexType>
+  <ComplexType Name="sp_GetBookingsByUser_Result">
+    <Property Type="Int32" Name="BookingId" Nullable="false" />
+    <Property Type="Int32" Name="UserId" Nullable="false" />
+    <Property Type="Int32" Name="FlightId" Nullable="false" />
+    <Property Type="Int32" Name="NoOfSeats" Nullable="false" />
+    <Property Type="Decimal" Name="TotalAmount" Nullable="false" Precision="10" Scale="2" />
+    <Property Type="DateTime" Name="BookingDate" Nullable="true" Precision="23" />
+    <Property Type="String" Name="Status" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="FlightNumber" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="Source" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="Destination" Nullable="false" MaxLength="100" />
+  </ComplexType>
+  <ComplexType Name="sp_LoginUser_Result">
+    <Property Type="Int32" Name="UserId" Nullable="false" />
+    <Property Type="String" Name="Name" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="Email" Nullable="false" MaxLength="150" />
+    <Property Type="String" Name="Password" Nullable="false" MaxLength="200" />
+    <Property Type="String" Name="Role" Nullable="false" MaxLength="20" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+  </ComplexType>
+  <ComplexType Name="sp_SearchFlights_Result">
+    <Property Type="Int32" Name="FlightId" Nullable="false" />
+    <Property Type="String" Name="FlightNumber" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="Source" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="Destination" Nullable="false" MaxLength="100" />
+    <Property Type="DateTime" Name="DepartureTime" Nullable="false" Precision="23" />
+    <Property Type="DateTime" Name="ArrivalTime" Nullable="false" Precision="23" />
+    <Property Type="Int32" Name="TotalSeats" Nullable="false" />
+    <Property Type="Int32" Name="AvailableSeats" Nullable="false" />
+    <Property Type="Decimal" Name="Fare" Nullable="false" Precision="10" Scale="2" />
+    <Property Type="DateTime" Name="CreatedDate" Nullable="true" Precision="23" />
+  </ComplexType>
+</Schema>
